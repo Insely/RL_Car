@@ -1,0 +1,24 @@
+<mujoco model="continuous_multiterrain"><include file="balance_bot.xml"/><include file="terrain.xml"/><asset>
+<mesh name="continuous_ramp_mesh_10" vertex="0 -.8 0 0 .8 0 1.35 -.8 0 1.35 .8 0 1.35 -.8 0.23804142395642774 1.35 .8 0.23804142395642774" face="0 3 2 0 1 3 2 5 4 2 3 5 0 2 4 1 5 3 0 5 1 0 4 5"/>
+<mesh name="continuous_ramp_mesh_17" vertex="0 -.8 0 0 .8 0 1.35 -.8 0 1.35 .8 0 1.35 -.8 0.4127364199691916 1.35 .8 0.4127364199691916" face="0 3 2 0 1 3 2 5 4 2 3 5 0 2 4 1 5 3 0 5 1 0 4 5"/>
+<mesh name="continuous_ramp_mesh_24" vertex="0 -.8 0 0 .8 0 1.35 -.8 0 1.35 .8 0 1.35 -.8 0.6010587251665238 1.35 .8 0.6010587251665238" face="0 3 2 0 1 3 2 5 4 2 3 5 0 2 4 1 5 3 0 5 1 0 4 5"/>
+</asset><worldbody>
+<geom name="continuous_ramp_10" type="mesh" mesh="continuous_ramp_mesh_10" pos=".8 -7 0" rgba=".3 .55 .4 1"/>
+<geom name="continuous_plateau_10" type="box" pos="5.15 -7 0.11902071197821387" size="3 .8 0.11902071197821387" rgba=".3 .5 .4 1"/>
+<geom name="continuous_ramp_17" type="mesh" mesh="continuous_ramp_mesh_17" pos=".8 -9 0" rgba=".3 .55 .4 1"/>
+<geom name="continuous_plateau_17" type="box" pos="5.15 -9 0.2063682099845958" size="3 .8 0.2063682099845958" rgba=".3 .5 .4 1"/>
+<geom name="continuous_ramp_24" type="mesh" mesh="continuous_ramp_mesh_24" pos=".8 -11 0" rgba=".3 .55 .4 1"/>
+<geom name="continuous_plateau_24" type="box" pos="5.15 -11 0.3005293625832619" size="3 .8 0.3005293625832619" rgba=".3 .5 .4 1"/>
+<geom name="continuous_bump_0" type="box" pos="0.6 -15 .005" size=".035 1 .005" rgba=".6 .45 .25 1"/>
+<geom name="continuous_bump_1" type="box" pos="0.97 -15 .005" size=".035 1 .005" rgba=".6 .45 .25 1"/>
+<geom name="continuous_bump_2" type="box" pos="1.3399999999999999 -15 .005" size=".035 1 .005" rgba=".6 .45 .25 1"/>
+<geom name="continuous_bump_3" type="box" pos="1.71 -15 .005" size=".035 1 .005" rgba=".6 .45 .25 1"/>
+<geom name="continuous_bump_4" type="box" pos="2.08 -15 .005" size=".035 1 .005" rgba=".6 .45 .25 1"/>
+<geom name="continuous_bump_5" type="box" pos="2.45 -15 .005" size=".035 1 .005" rgba=".6 .45 .25 1"/>
+<geom name="continuous_bump_6" type="box" pos="2.82 -15 .005" size=".035 1 .005" rgba=".6 .45 .25 1"/>
+<geom name="continuous_bump_7" type="box" pos="3.19 -15 .005" size=".035 1 .005" rgba=".6 .45 .25 1"/>
+<geom name="continuous_bump_8" type="box" pos="3.56 -15 .005" size=".035 1 .005" rgba=".6 .45 .25 1"/>
+<geom name="continuous_bump_9" type="box" pos="3.93 -15 .005" size=".035 1 .005" rgba=".6 .45 .25 1"/>
+<geom name="continuous_bump_10" type="box" pos="4.3 -15 .005" size=".035 1 .005" rgba=".6 .45 .25 1"/>
+<geom name="continuous_bump_11" type="box" pos="4.67 -15 .005" size=".035 1 .005" rgba=".6 .45 .25 1"/>
+</worldbody></mujoco>

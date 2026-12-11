@@ -1,0 +1,96 @@
+<mujoco model="two_wheel_balance_bot">
+  <!-- SI units. Simplified simulation proxies, not manufacturing geometry. -->
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <visual>
+    <global offwidth="640" offheight="480"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.7 0.7 0.7"/>
+  </visual>
+  <default>
+    <joint damping="0.0002" armature="0.00001"/>
+    <geom friction="1.0 0.005 0.0001" condim="3" solref="0.008 1"/>
+    <default class="decoration">
+      <geom contype="0" conaffinity="0" mass="0"/>
+    </default>
+  </default>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512"
+             rgb1="0.18 0.21 0.25" rgb2="0.28 0.32 0.36"/>
+    <material name="floor_material" texture="grid" texrepeat="12 12"/>
+  </asset>
+  <worldbody>
+    <light pos="0 -1 2" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>
+    <geom name="floor" type="plane" size="3 3 0.1" material="floor_material"/>
+    <!-- +X forward, +Y left, +Z up. The body origin is at the wheel axle. -->
+    <body name="chassis" pos="0 0 0.0302">
+      <freejoint name="floating_base"/>
+      <geom name="base_plate" type="box" pos="0 0 0.012" size="0.04 0.07 0.006"
+            mass="0.08" rgba="0.18 0.48 0.68 1"/>
+      <geom name="post_fl" type="box" pos="0.033 0.06 0.07" size="0.004 0.004 0.055"
+            mass="0.01" rgba="0.18 0.48 0.68 1"/>
+      <geom name="post_fr" type="box" pos="0.033 -0.06 0.07" size="0.004 0.004 0.055"
+            mass="0.01" rgba="0.18 0.48 0.68 1"/>
+      <geom name="post_rl" type="box" pos="-0.033 0.06 0.07" size="0.004 0.004 0.055"
+            mass="0.01" rgba="0.18 0.48 0.68 1"/>
+      <geom name="post_rr" type="box" pos="-0.033 -0.06 0.07" size="0.004 0.004 0.055"
+            mass="0.01" rgba="0.18 0.48 0.68 1"/>
+      <geom name="electronics_tray" type="box" pos="0 0 0.09" size="0.05 0.07 0.003"
+            mass="0.04" rgba="0.18 0.48 0.68 1"/>
+      <geom name="dm_board" type="box" pos="0 0 0.096" size="0.028 0.02 0.002"
+            mass="0.025" rgba="0.1 0.65 0.35 1"/>
+      <geom name="c620_left" type="box" pos="0 0.047 0.099" size="0.0247 0.0129 0.00575"
+            mass="0.035" rgba="0.12 0.13 0.15 1"/>
+      <geom name="c620_right" type="box" pos="0 -0.047 0.099" size="0.0247 0.0129 0.00575"
+            mass="0.035" rgba="0.12 0.13 0.15 1"/>
+      <geom name="battery_tray" type="box" pos="0 0 0.125" size="0.055 0.07 0.003"
+            mass="0.04" rgba="0.18 0.48 0.68 1"/>
+      <geom name="battery" type="box" pos="0 0 0.149" size="0.05 0.025 0.02"
+            mass="0.5" rgba="0.93 0.62 0.12 1"/>
+      <geom name="strap_front" class="decoration" type="box" pos="0.025 0 0.149"
+            size="0.003 0.026 0.021" rgba="0.08 0.09 0.1 1"/>
+      <geom name="strap_rear" class="decoration" type="box" pos="-0.025 0 0.149"
+            size="0.003 0.026 0.021" rgba="0.08 0.09 0.1 1"/>
+      <!-- 车头方向箭头：沿车身 +X，随车身转动。仅用于显示，无质量、不碰撞。 -->
+      <geom name="front_arrow_shaft" class="decoration" type="capsule"
+            fromto="-0.02 0 0.185 0.115 0 0.185" size="0.003" rgba="1 0.12 0.03 1"/>
+      <geom name="front_arrow_head_left" class="decoration" type="capsule"
+            fromto="0.085 0.02 0.185 0.115 0 0.185" size="0.003" rgba="1 0.12 0.03 1"/>
+      <geom name="front_arrow_head_right" class="decoration" type="capsule"
+            fromto="0.085 -0.02 0.185 0.115 0 0.185" size="0.003" rgba="1 0.12 0.03 1"/>
+      <!-- Stators stay fixed to the chassis; all motor masses are estimates. -->
+      <geom name="stator_left" type="cylinder" pos="0 0.055 0" size="0.021 0.015"
+            quat="0.70710678 0.70710678 0 0" mass="0.12" rgba="0.6 0.63 0.67 1"/>
+      <geom name="stator_right" type="cylinder" pos="0 -0.055 0" size="0.021 0.015"
+            quat="0.70710678 0.70710678 0 0" mass="0.12" rgba="0.6 0.63 0.67 1"/>
+      <site name="imu" pos="0 0 0.099" size="0.003" rgba="1 0.3 0.2 1"/>
+      <body name="left_wheel" pos="0 0.09 0">
+        <joint name="left_axle" type="hinge" axis="0 1 0"/>
+        <!-- One equivalent inertia for rotor + tyre; 30 mm rolling radius. -->
+        <geom name="left_tyre" type="cylinder" size="0.03 0.01"
+              quat="0.70710678 0.70710678 0 0" mass="0.065" rgba="0.06 0.07 0.08 1"/>
+        <geom class="decoration" type="cylinder" size="0.021 0.0101"
+              quat="0.70710678 0.70710678 0 0" rgba="0.65 0.68 0.72 1"/>
+        <geom class="decoration" type="capsule" fromto="0 0.011 0 0.024 0.011 0"
+              size="0.0015" rgba="1 0.35 0.15 1"/>
+      </body>
+      <body name="right_wheel" pos="0 -0.09 0">
+        <joint name="right_axle" type="hinge" axis="0 1 0"/>
+        <geom name="right_tyre" type="cylinder" size="0.03 0.01"
+              quat="0.70710678 0.70710678 0 0" mass="0.065" rgba="0.06 0.07 0.08 1"/>
+        <geom class="decoration" type="cylinder" size="0.021 0.0101"
+              quat="0.70710678 0.70710678 0 0" rgba="0.65 0.68 0.72 1"/>
+        <geom class="decoration" type="capsule" fromto="0 -0.011 0 0.024 -0.011 0"
+              size="0.0015" rgba="1 0.35 0.15 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <!-- Simulation torque limit +/-0.12 Nm; NOT an identified M3508 limit. -->
+    <motor name="left_motor" joint="left_axle" gear="0.12" ctrlrange="-1 1"/>
+    <motor name="right_motor" joint="right_axle" gear="0.12" ctrlrange="-1 1"/>
+  </actuator>
+  <sensor>
+    <gyro name="body_gyro" site="imu"/>
+    <velocimeter name="body_velocity" site="imu"/>
+  </sensor>
+</mujoco>

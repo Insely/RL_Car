@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<robot name="Balance_Chassis_Assembly_SW">
+  <link name="base">
+    <inertial>
+      <origin xyz="-0.00025995 0.00004623 -0.05473386" rpy="0 0 0"/>
+      <mass value="0.729"/>
+      <inertia ixx="0.00314215" ixy="2.5e-7" ixz="0.00001279" iyy="0.00125069" iyz="4.5e-7" izz="0.00260584"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/base_collision.stl"/></geometry>
+      <material name="base_color"><color rgba="0.89411765 0.89411765 0.89411765 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/base_collision.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="link1">
+    <inertial>
+      <origin xyz="0 -0.01219128 0" rpy="0 0 0"/>
+      <mass value="0.0566"/>
+      <inertia ixx="0.00001825" ixy="0" ixz="0" iyy="0.00003171" iyz="0" izz="0.00001825"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/link1_collision.stl"/></geometry>
+      <material name="link1_color"><color rgba="0.69803922 0.69803922 0.69803922 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/link1_collision.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="link2">
+    <inertial>
+      <origin xyz="0 0.01219128 0" rpy="0 0 0"/>
+      <mass value="0.0566"/>
+      <inertia ixx="0.00001825" ixy="0" ixz="0" iyy="0.00003171" iyz="0" izz="0.00001825"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/link2_collision.stl"/></geometry>
+      <material name="link2_color"><color rgba="0.69803922 0.69803922 0.69803922 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="meshes/link2_collision.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="joint1" type="continuous">
+    <parent link="base"/>
+    <child link="link1"/>
+    <origin xyz="0 -0.0829 -0.095" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <joint name="joint2" type="continuous">
+    <parent link="base"/>
+    <child link="link2"/>
+    <origin xyz="0 0.0831 -0.095" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+</robot>

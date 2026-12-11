@@ -1,0 +1,1494 @@
+{
+  "profile": "proprio",
+  "environment": {
+    "torque_limit": 0.12,
+    "action_alpha": 1.0,
+    "command_interval": [
+      500,
+      1501
+    ]
+  },
+  "controller": {
+    "history": 20,
+    "stride": 1,
+    "forward_rate": 1.5,
+    "brake_rate": 2.0,
+    "turn_rate": 6.0,
+    "tilted_rate": 1.0,
+    "tilt_rate_threshold_deg": 25.0,
+    "wait_for_measured_stop": false,
+    "include_integral_features": true,
+    "integral_leak_per_s": 0.0,
+    "integral_reference_tau": 0.24,
+    "include_accelerometer": true,
+    "imu_offset_from_com": [
+      0.00022501015,
+      -5.345722e-05,
+      0.060146027
+    ],
+    "history_offsets": [
+      90,
+      80,
+      70,
+      60,
+      50,
+      40,
+      30,
+      20,
+      10,
+      0,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "include_landing_recovery": true,
+    "landing_recovery_s": 1.0,
+    "landing_min_air_s": 0.08,
+    "landing_reset_integral": true,
+    "landing_integral_blank_s": 1.0,
+    "wheel_filter_tau": 0.003,
+    "integrate_air_yaw": false,
+    "hold_recovery_enabled": true,
+    "hold_recovery_resettle": true,
+    "hold_position_deadband": 0.01
+  },
+  "randomization": {
+    "mass_range": [
+      0.9,
+      1.1
+    ],
+    "com_mm": [
+      1,
+      1,
+      3
+    ],
+    "gain_range": [
+      0.85,
+      1.15
+    ],
+    "friction_range": [
+      0.65,
+      1.15
+    ],
+    "action_delay_steps": 3,
+    "sensor_delay_steps": 2,
+    "motor_tau_s": 0.006,
+    "gravity_noise": 0.00175,
+    "gyro_noise": 0.005,
+    "wheel_noise": 0.0015
+  },
+  "observation_shape": [
+    460
+  ],
+  "control_hz": 500,
+  "command_limits": [
+    1.0,
+    1.5
+  ],
+  "frame_skip": 1,
+  "seed": 451,
+  "scene": "flat",
+  "motor_torque_is_calibrated": false,
+  "online_reference_controller": false,
+  "algorithm": "fixed neural ground, landing-recovery and flight experts; recovery mode from compensated IMU force and sample timing",
+  "warm_start": {
+    "offline_reference": {
+      "gain": [
+        -24.17485991669697,
+        -16.41063413610771,
+        -2.891079298316646,
+        0.7312672404065766
+      ],
+      "equilibrium_pitch": 0.00645570667443377,
+      "torque_limit": 0.12,
+      "yaw_rates": [
+        -16.180029965534008,
+        -8.249629744282858,
+        -3.622430928027445,
+        -2.6944637556716433,
+        -1.815070516764388,
+        -1.3820039293762554,
+        -1.2405485798704134,
+        -0.8990399271216247,
+        -0.6169132033041962,
+        -0.5088688550619724,
+        -0.38671171993551673,
+        -0.3027651052125562,
+        -0.25830561661866247,
+        -0.17220372982562912,
+        -0.0861018671761515,
+        0.0,
+        0.086101865078241,
+        0.1722037345692837,
+        0.25830561622183845,
+        0.30276510037024645,
+        0.38671174520198237,
+        0.5088688031900154,
+        0.6169131860276005,
+        0.8990402241040945,
+        1.2405487742398906,
+        1.3820040264203453,
+        1.815070778030151,
+        2.850620403846237,
+        3.5610660657556763,
+        7.596084635583564,
+        16.51330309556145
+      ],
+      "yaw_controls": [
+        -0.2,
+        -0.15,
+        -0.12,
+        -0.115,
+        -0.11,
+        -0.105,
+        -0.1,
+        -0.095,
+        -0.09,
+        -0.085,
+        -0.08,
+        -0.07,
+        -0.06,
+        -0.04,
+        -0.02,
+        0.0,
+        0.02,
+        0.04,
+        0.06,
+        0.07,
+        0.08,
+        0.085,
+        0.09,
+        0.095,
+        0.1,
+        0.105,
+        0.11,
+        0.115,
+        0.12,
+        0.15,
+        0.2
+      ]
+    },
+    "samples": 400000,
+    "fit_samples": 399898,
+    "actuator_excitation_std": 0.05
+  },
+  "ridge": 1e-06,
+  "prior_strength": 0.25,
+  "prior_gain": [
+    -19.471743452518165,
+    -13.512218480564536,
+    -2.117573029100501,
+    0.43970580023678624,
+    1.1091101898662412,
+    0.719503371716557,
+    0.6565575901260869,
+    -12.96488565039622
+  ],
+  "prior_source": "runs/proprio_v7_reference/ridge_1e-06",
+  "prior_source_sha256": {
+    "policy.zip": "4c7e6f2abe70b30c9db70207b7e3bc6f92c4d37df714425003f4aa19fd40b09d",
+    "vecnormalize.pkl": "00a211260da6d15aab5c66f343872909d8b28f3d39c8746fc721ce96db558aea",
+    "run_config.json": "14f4dd848dbf00fd215d1b9c8097f45db1e271f5ee6bc8d33e3e63cfbbf602c4"
+  },
+  "prior_motor_tau": 0.004,
+  "prior_action_delay_steps": 2,
+  "prior_yaw_feedback": 0.2,
+  "ground_source": "runs/proprio_v9_yaw",
+  "ground_source_sha256": "ec3220e192cf07ac4ee9bd13ab7a65d32d1ce1e744be4f81a0e9586bdab51248",
+  "inertial_flight_fit": {
+    "samples": 20000,
+    "seed": 3700,
+    "pitch_gain": 0.4,
+    "rate_gain": 0.075,
+    "pitch_range_rad": [
+      -0.6,
+      0.6
+    ],
+    "pitch_rate_range_rad_s": [
+      -4,
+      4
+    ],
+    "freefall_threshold_g": 0.3,
+    "extra_hardware": "BMI088 accelerometer data; no additional sensor"
+  },
+  "sensor_profile_source": "runs/proprio_v10_inertial",
+  "imu_lever_arm_source": "fixed nominal URDF overall COM to IMU, not randomized truth",
+  "training_source": "runs/proprio_v42_fast_multiscale_initial",
+  "reward_speed_frame": "body",
+  "residual_training": {
+    "seed": 71,
+    "seconds_per_round": 40.0,
+    "rounds": 4,
+    "updates_per_round": 3000,
+    "actor_hidden": [
+      64,
+      32
+    ],
+    "raw_simulation_inputs_to_actor": false,
+    "reference_only_during_offline_collection": true,
+    "motion_gate": true,
+    "teacher_rate_weight": 1.0,
+    "teacher_torque_weight": 0.5,
+    "collection_profiles": [
+      "combined",
+      "mass_com",
+      "latency",
+      "motor_gain"
+    ],
+    "validation_profiles": [
+      "nominal",
+      "latency",
+      "combined",
+      "mass_com"
+    ],
+    "teacher_speed_reference_frame": "body",
+    "preserve_flat_source": true,
+    "terrain_weight": 16.0,
+    "anchor_source": "runs/proprio_v42_fast_multiscale_initial",
+    "terrain_anchor_source": "runs/proprio_v42_fast_multiscale_initial",
+    "flat_anchor_kind": "frozen ground branch",
+    "flat_stress_rounds": [],
+    "require_terrain_quality": true,
+    "stress_envs": 4,
+    "nominal_terrain_samples": true,
+    "collection_settings_delivery": "unwrapped env_method; active settings verified after every reset",
+    "smoothness_regularizer": {
+      "weight": 0.1,
+      "short_frames": 10,
+      "features": "gyro3, wheel linear speeds2, previous sent commands2",
+      "physical_scales": [
+        0.005,
+        0.005,
+        0.005,
+        0.003141592653589793,
+        0.003141592653589793,
+        0.005,
+        0.005
+      ],
+      "penalty": "adjacent-age differences of extra-action input Jacobian; DC response remains unconstrained"
+    }
+  },
+  "residual_rounds": [
+    {
+      "round": 0,
+      "profile": "combined",
+      "flat_stress": false,
+      "stress_worker_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "teacher_mixture": 1.0,
+      "samples": 160000,
+      "collection_episode_ends": 21,
+      "last_loss": 0.00030283574596978724,
+      "last_smoothness": 2.678663076949306e-05,
+      "verified_collection_settings": [
+        {
+          "active_uncertainty": {
+            "mass_range": [
+              0.9,
+              1.1
+            ],
+            "com_mm": [
+              1,
+              1,
+              3
+            ],
+            "gain_range": [
+              0.9,
+              1.1
+            ],
+            "friction_range": [
+              0.65,
+              1.15
+            ],
+            "action_delay_steps": 2,
+            "sensor_delay_steps": 1,
+            "motor_tau_s": 0.004,
+            "gravity_noise": 0.00175,
+            "gyro_noise": 0.005,
+            "wheel_noise": 0.0015,
+            "push_n": 0.5,
+            "push_start_s": 3.0,
+            "push_duration_s": 0.1,
+            "accel_noise_m_s2": 0.05
+          },
+          "flat_stress": true,
+          "route": "flat",
+          "max_episode_steps": 23501,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 0.9238529039551455,
+            "com_shift_m": [
+              0.0006534203695286553,
+              0.00013847989056800581,
+              0.0013171765199940792
+            ],
+            "motor_gain": [
+              1.0143825783684637,
+              0.9175405040963996
+            ],
+            "friction_scale": 1.0908695153982084,
+            "mass_range": [
+              0.9,
+              1.1
+            ],
+            "com_mm": [
+              1,
+              1,
+              3
+            ],
+            "gain_range": [
+              0.9,
+              1.1
+            ],
+            "friction_range": [
+              0.65,
+              1.15
+            ],
+            "action_delay_steps": 2,
+            "sensor_delay_steps": 1,
+            "motor_tau_s": 0.004,
+            "gravity_noise": 0.00175,
+            "gyro_noise": 0.005,
+            "wheel_noise": 0.0015,
+            "push_n": 0.5,
+            "push_start_s": 3.0,
+            "push_duration_s": 0.1,
+            "accel_noise_m_s2": 0.05
+          }
+        },
+        {
+          "active_uncertainty": {
+            "mass_range": [
+              0.9,
+              1.1
+            ],
+            "com_mm": [
+              1,
+              1,
+              3
+            ],
+            "gain_range": [
+              0.9,
+              1.1
+            ],
+            "friction_range": [
+              0.65,
+              1.15
+            ],
+            "action_delay_steps": 2,
+            "sensor_delay_steps": 1,
+            "motor_tau_s": 0.004,
+            "gravity_noise": 0.00175,
+            "gyro_noise": 0.005,
+            "wheel_noise": 0.0015,
+            "push_n": 0.5,
+            "push_start_s": 3.0,
+            "push_duration_s": 0.1,
+            "accel_noise_m_s2": 0.05
+          },
+          "flat_stress": true,
+          "route": "flat",
+          "max_episode_steps": 23501,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0827642832575621,
+            "com_shift_m": [
+              -0.0002506994271185796,
+              -0.0007872660101215368,
+              -0.0013313579296517382
+            ],
+            "motor_gain": [
+              0.9072374498094512,
+              1.043019751071349
+            ],
+            "friction_scale": 0.7829877455089368,
+            "mass_range": [
+              0.9,
+              1.1
+            ],
+            "com_mm": [
+              1,
+              1,
+              3
+            ],
+            "gain_range": [
+              0.9,
+              1.1
+            ],
+            "friction_range": [
+              0.65,
+              1.15
+            ],
+            "action_delay_steps": 2,
+            "sensor_delay_steps": 1,
+            "motor_tau_s": 0.004,
+            "gravity_noise": 0.00175,
+            "gyro_noise": 0.005,
+            "wheel_noise": 0.0015,
+            "push_n": 0.5,
+            "push_start_s": 3.0,
+            "push_duration_s": 0.1,
+            "accel_noise_m_s2": 0.05
+          }
+        },
+        {
+          "active_uncertainty": {
+            "mass_range": [
+              0.9,
+              1.1
+            ],
+            "com_mm": [
+              1,
+              1,
+              3
+            ],
+            "gain_range": [
+              0.9,
+              1.1
+            ],
+            "friction_range": [
+              0.65,
+              1.15
+            ],
+            "action_delay_steps": 2,
+            "sensor_delay_steps": 1,
+            "motor_tau_s": 0.004,
+            "gravity_noise": 0.00175,
+            "gyro_noise": 0.005,
+            "wheel_noise": 0.0015,
+            "push_n": 0.5,
+            "push_start_s": 3.0,
+            "push_duration_s": 0.1,
+            "accel_noise_m_s2": 0.05
+          },
+          "flat_stress": true,
+          "route": "flat",
+          "max_episode_steps": 23501,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0062584624855904,
+            "com_shift_m": [
+              -0.00018012098541247368,
+              -0.0004700840178007426,
+              -0.002371858971987324
+            ],
+            "motor_gain": [
+              1.0084872357925772,
+              1.0038048207018215
+            ],
+            "friction_scale": 0.8004482214416242,
+            "mass_range": [
+              0.9,
+              1.1
+            ],
+            "com_mm": [
+              1,
+              1,
+              3
+            ],
+            "gain_range": [
+              0.9,
+              1.1
+            ],
+            "friction_range": [
+              0.65,
+              1.15
+            ],
+            "action_delay_steps": 2,
+            "sensor_delay_steps": 1,
+            "motor_tau_s": 0.004,
+            "gravity_noise": 0.00175,
+            "gyro_noise": 0.005,
+            "wheel_noise": 0.0015,
+            "push_n": 0.5,
+            "push_start_s": 3.0,
+            "push_duration_s": 0.1,
+            "accel_noise_m_s2": 0.05
+          }
+        },
+        {
+          "active_uncertainty": {
+            "mass_range": [
+              0.9,
+              1.1
+            ],
+            "com_mm": [
+              1,
+              1,
+              3
+            ],
+            "gain_range": [
+              0.9,
+              1.1
+            ],
+            "friction_range": [
+              0.65,
+              1.15
+            ],
+            "action_delay_steps": 2,
+            "sensor_delay_steps": 1,
+            "motor_tau_s": 0.004,
+            "gravity_noise": 0.00175,
+            "gyro_noise": 0.005,
+            "wheel_noise": 0.0015,
+            "push_n": 0.5,
+            "push_start_s": 3.0,
+            "push_duration_s": 0.1,
+            "accel_noise_m_s2": 0.05
+          },
+          "flat_stress": true,
+          "route": "flat",
+          "max_episode_steps": 23501,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 0.9222748307986257,
+            "com_shift_m": [
+              0.0005611997693330298,
+              -0.0007314812746560739,
+              0.002901690154595793
+            ],
+            "motor_gain": [
+              1.0295998941032138,
+              0.9825415848273765
+            ],
+            "friction_scale": 0.8122941491932357,
+            "mass_range": [
+              0.9,
+              1.1
+            ],
+            "com_mm": [
+              1,
+              1,
+              3
+            ],
+            "gain_range": [
+              0.9,
+              1.1
+            ],
+            "friction_range": [
+              0.65,
+              1.15
+            ],
+            "action_delay_steps": 2,
+            "sensor_delay_steps": 1,
+            "motor_tau_s": 0.004,
+            "gravity_noise": 0.00175,
+            "gyro_noise": 0.005,
+            "wheel_noise": 0.0015,
+            "push_n": 0.5,
+            "push_start_s": 3.0,
+            "push_duration_s": 0.1,
+            "accel_noise_m_s2": 0.05
+          }
+        },
+        {
+          "active_uncertainty": {},
+          "flat_stress": false,
+          "route": "platform_hold",
+          "max_episode_steps": 5000,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0
+          }
+        },
+        {
+          "active_uncertainty": {},
+          "flat_stress": false,
+          "route": "uphill",
+          "max_episode_steps": 5000,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              -0.0,
+              0.0,
+              -0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0
+          }
+        },
+        {
+          "active_uncertainty": {},
+          "flat_stress": false,
+          "route": "uphill",
+          "max_episode_steps": 5000,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              0.0,
+              0.0,
+              -0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0
+          }
+        },
+        {
+          "active_uncertainty": {},
+          "flat_stress": false,
+          "route": "jump",
+          "max_episode_steps": 5000,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              0.0,
+              -0.0,
+              -0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "profile": "mass_com",
+      "flat_stress": false,
+      "stress_worker_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "teacher_mixture": 0.6666666666666667,
+      "samples": 320000,
+      "collection_episode_ends": 23,
+      "last_loss": 0.0007630003965459764,
+      "last_smoothness": 2.1103185645188205e-05,
+      "verified_collection_settings": [
+        {
+          "active_uncertainty": {
+            "mass_range": [
+              0.85,
+              1.15
+            ],
+            "com_mm": [
+              2,
+              2,
+              5
+            ],
+            "accel_noise_m_s2": 0.05
+          },
+          "flat_stress": true,
+          "route": "flat",
+          "max_episode_steps": 23501,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.1185995980787202,
+            "com_shift_m": [
+              -0.0011570637047502049,
+              0.0010664463254677124,
+              -0.004778752935034383
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0,
+            "mass_range": [
+              0.85,
+              1.15
+            ],
+            "com_mm": [
+              2,
+              2,
+              5
+            ],
+            "accel_noise_m_s2": 0.05
+          }
+        },
+        {
+          "active_uncertainty": {
+            "mass_range": [
+              0.85,
+              1.15
+            ],
+            "com_mm": [
+              2,
+              2,
+              5
+            ],
+            "accel_noise_m_s2": 0.05
+          },
+          "flat_stress": true,
+          "route": "flat",
+          "max_episode_steps": 23501,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0945289215073282,
+            "com_shift_m": [
+              -0.0016807377108124103,
+              -0.00047512420577914936,
+              0.004922776334502451
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0,
+            "mass_range": [
+              0.85,
+              1.15
+            ],
+            "com_mm": [
+              2,
+              2,
+              5
+            ],
+            "accel_noise_m_s2": 0.05
+          }
+        },
+        {
+          "active_uncertainty": {
+            "mass_range": [
+              0.85,
+              1.15
+            ],
+            "com_mm": [
+              2,
+              2,
+              5
+            ],
+            "accel_noise_m_s2": 0.05
+          },
+          "flat_stress": true,
+          "route": "flat",
+          "max_episode_steps": 23501,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.035973072294801,
+            "com_shift_m": [
+              -0.00034947814924926314,
+              0.0003060673722505349,
+              0.002234858754773362
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0,
+            "mass_range": [
+              0.85,
+              1.15
+            ],
+            "com_mm": [
+              2,
+              2,
+              5
+            ],
+            "accel_noise_m_s2": 0.05
+          }
+        },
+        {
+          "active_uncertainty": {
+            "mass_range": [
+              0.85,
+              1.15
+            ],
+            "com_mm": [
+              2,
+              2,
+              5
+            ],
+            "accel_noise_m_s2": 0.05
+          },
+          "flat_stress": true,
+          "route": "flat",
+          "max_episode_steps": 23501,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.050402345716818,
+            "com_shift_m": [
+              -0.0010050964966556112,
+              0.0005536824378265948,
+              -0.0039767474168629765
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0,
+            "mass_range": [
+              0.85,
+              1.15
+            ],
+            "com_mm": [
+              2,
+              2,
+              5
+            ],
+            "accel_noise_m_s2": 0.05
+          }
+        },
+        {
+          "active_uncertainty": {},
+          "flat_stress": false,
+          "route": "flat",
+          "max_episode_steps": 5000,
+          "manual_command": false,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              0.0,
+              -0.0,
+              0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0
+          }
+        },
+        {
+          "active_uncertainty": {},
+          "flat_stress": false,
+          "route": "uphill",
+          "max_episode_steps": 5000,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              0.0,
+              -0.0,
+              0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0
+          }
+        },
+        {
+          "active_uncertainty": {},
+          "flat_stress": false,
+          "route": "flat",
+          "max_episode_steps": 5000,
+          "manual_command": false,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              0.0,
+              -0.0,
+              -0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0
+          }
+        },
+        {
+          "active_uncertainty": {},
+          "flat_stress": false,
+          "route": "uphill",
+          "max_episode_steps": 5000,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              0.0,
+              -0.0,
+              -0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "profile": "latency",
+      "flat_stress": false,
+      "stress_worker_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "teacher_mixture": 0.33333333333333337,
+      "samples": 480000,
+      "collection_episode_ends": 22,
+      "last_loss": 0.00018915072723757476,
+      "last_smoothness": 1.8152943084714934e-05,
+      "verified_collection_settings": [
+        {
+          "active_uncertainty": {
+            "action_delay_steps": 3,
+            "sensor_delay_steps": 2,
+            "motor_tau_s": 0.006,
+            "accel_noise_m_s2": 0.05
+          },
+          "flat_stress": true,
+          "route": "flat",
+          "max_episode_steps": 23501,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              -0.0,
+              -0.0,
+              -0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0,
+            "action_delay_steps": 3,
+            "sensor_delay_steps": 2,
+            "motor_tau_s": 0.006,
+            "accel_noise_m_s2": 0.05
+          }
+        },
+        {
+          "active_uncertainty": {
+            "action_delay_steps": 3,
+            "sensor_delay_steps": 2,
+            "motor_tau_s": 0.006,
+            "accel_noise_m_s2": 0.05
+          },
+          "flat_stress": true,
+          "route": "flat",
+          "max_episode_steps": 23501,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              -0.0,
+              0.0,
+              -0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0,
+            "action_delay_steps": 3,
+            "sensor_delay_steps": 2,
+            "motor_tau_s": 0.006,
+            "accel_noise_m_s2": 0.05
+          }
+        },
+        {
+          "active_uncertainty": {
+            "action_delay_steps": 3,
+            "sensor_delay_steps": 2,
+            "motor_tau_s": 0.006,
+            "accel_noise_m_s2": 0.05
+          },
+          "flat_stress": true,
+          "route": "flat",
+          "max_episode_steps": 23501,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              -0.0,
+              0.0,
+              -0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0,
+            "action_delay_steps": 3,
+            "sensor_delay_steps": 2,
+            "motor_tau_s": 0.006,
+            "accel_noise_m_s2": 0.05
+          }
+        },
+        {
+          "active_uncertainty": {
+            "action_delay_steps": 3,
+            "sensor_delay_steps": 2,
+            "motor_tau_s": 0.006,
+            "accel_noise_m_s2": 0.05
+          },
+          "flat_stress": true,
+          "route": "flat",
+          "max_episode_steps": 23501,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              0.0,
+              0.0,
+              -0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0,
+            "action_delay_steps": 3,
+            "sensor_delay_steps": 2,
+            "motor_tau_s": 0.006,
+            "accel_noise_m_s2": 0.05
+          }
+        },
+        {
+          "active_uncertainty": {},
+          "flat_stress": false,
+          "route": "step_hold",
+          "max_episode_steps": 5000,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              0.0,
+              -0.0,
+              -0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0
+          }
+        },
+        {
+          "active_uncertainty": {},
+          "flat_stress": false,
+          "route": "uphill",
+          "max_episode_steps": 5000,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0
+          }
+        },
+        {
+          "active_uncertainty": {},
+          "flat_stress": false,
+          "route": "jump",
+          "max_episode_steps": 5000,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              -0.0,
+              0.0,
+              0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0
+          }
+        },
+        {
+          "active_uncertainty": {},
+          "flat_stress": false,
+          "route": "slope_start",
+          "max_episode_steps": 5000,
+          "manual_command": true,
+          "physical_parameters": {
+            "mass_scale": 1.0,
+            "com_shift_m": [
+              -0.0,
+              0.0,
+              0.0
+            ],
+            "motor_gain": [
+              1.0,
+              1.0
+            ],
+            "friction_scale": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "ppo_steps_in_artifact": 0,
+  "motion_residual_source": "runs/proprio_v17_nonlinear_residual/checkpoints/round_3",
+  "residual_motion_gate": {
+    "signal": "requested forward command",
+    "threshold_m_s": 1e-05,
+    "zero_forward_uses_validated_ground_network": true
+  },
+  "heading_integral_extra_gain": 0.4,
+  "heading_source": "runs/proprio_v50_motion_integral",
+  "history_source": "runs/proprio_v28_anchored_projection/checkpoints/round_3",
+  "qualification_complete": false,
+  "history_layout": {
+    "long_sample_ages": [
+      90,
+      80,
+      70,
+      60,
+      50,
+      40,
+      30,
+      20,
+      10,
+      0
+    ],
+    "short_sample_ages": [
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "sample_dt_s": 0.002,
+    "new_long_input_weights_initially_zero": true
+  },
+  "landing_ground_source": "runs/proprio_v43_multiscale_mixed_ground/checkpoints/round_2",
+  "landing_recovery_source": "runs/proprio_v28_anchored_projection/checkpoints/round_3",
+  "landing_observation": {
+    "frame_size": 23,
+    "recovery_index": 18,
+    "acceleration_indices": [
+      19,
+      20,
+      21
+    ],
+    "freefall_index": 22,
+    "uses_simulation_contact_or_height": false
+  },
+  "landing_integral_source": "runs/proprio_v45_landing_recovery",
+  "runtime_screen_source": "runs/proprio_v46_landing_integral/1.0",
+  "command_taper": {
+    "source": "runs/proprio_v47_landing_runtime_screen/wheel_0.003_air_0",
+    "low_m_s": 0.3,
+    "high_m_s": 0.75,
+    "signal": "absolute requested forward velocity",
+    "uses_simulation_truth": false
+  },
+  "motion_integral_extra_gain": -1.0,
+  "motion_integral_source": "runs/proprio_v48_command_taper",
+  "motion_integral_gate": "same symmetric request-speed taper as residual; zero-request ground unchanged",
+  "stability_training": {
+    "source": "runs/proprio_v51_motion_heading/0.4",
+    "method": "v51 recovery-state ablation, not trained yet"
+  },
+  "v55_training": {
+    "method": "cross entropy policy search using full C car/current state machine; shared feedback folded into ground weights",
+    "source": "runs/proprio_v55_stability/action_robust_base",
+    "tuning": [
+      1.5026634607135543,
+      0.06604515951727713,
+      0.5243201869127948,
+      -1.1419801006417043,
+      -0.34617291851140536
+    ],
+    "search": "runs/proprio_v55_stability/robust_feedback_search",
+    "tuning_interpretation": "dP,dD,dV,dA,dI",
+    "supervisor_v55": true,
+    "collision_backoff": true,
+    "no_new_network": true,
+    "flight_unchanged": true,
+    "differential_logits_unchanged": true,
+    "fold_parity_samples": 10000,
+    "fold_parity_max_error": 3.3229589462280273e-06,
+    "hardware_tested": false,
+    "source_sha256": {
+      "policy.zip": "8c9bf31466c6bd14e0cc663e2902be1b0cc16a61b0f345fbe415ee5e57b70d39",
+      "vecnormalize.pkl": "63781e1a6753f02e1d48f7c86cf118c0d1aa7bbbccc709f54a1294d4a503e2dd",
+      "run_config.json": "848b1971de8298302cd268ff7f8acac177358cb646dd4fb654a44a55cd2f58bb"
+    }
+  },
+  "hardware_approved": false,
+  "configuration_revision": "v59b_link_recovery",
+  "v55_selection": {
+    "method": "robust full-C CEM common-feedback optimization from exact v51; frozen steering and terrain experts",
+    "evaluations": 80,
+    "simulation_steps": 16074523,
+    "parameters": [
+      1.5026634607135543,
+      0.06604515951727713,
+      0.5243201869127948,
+      -1.1419801006417043,
+      -0.34617291851140536
+    ],
+    "parameter_order": [
+      "dP",
+      "dD",
+      "dV",
+      "dPreviousSentCommon",
+      "dI"
+    ],
+    "hardware_tested": false,
+    "extra_maneuver_network": false
+  },
+  "v56_training": {
+    "source": "runs/proprio_v55_stability/final",
+    "source_hashes": {
+      "policy.zip": "dc909b3e92474851d49c92619bd8b7e3f6ef0f89f3e3f6747f3a892f70528cc3",
+      "vecnormalize.pkl": "63781e1a6753f02e1d48f7c86cf118c0d1aa7bbbccc709f54a1294d4a503e2dd",
+      "run_config.json": "9b1cba3648224975bdda4f5c32561df16682f2a3126f8f0c9d6e7b81f6644b3c"
+    },
+    "search": "runs/proprio_v56_parking/search/round_2/candidate_3",
+    "params": [
+      0.09082623857349803,
+      0.4720834695497214,
+      -0.41927322798216765,
+      0.07280360499282038,
+      0.11808072948836444
+    ],
+    "neutral_only": true,
+    "nonneutral_parity_samples": 10000,
+    "nonneutral_max_error": 0.0,
+    "no_new_hidden_layer": true,
+    "hardware_tested": false
+  },
+  "v57_heading": {
+    "source": "runs/proprio_v56_parking/candidate_parametric",
+    "source_sha256": {
+      "policy.zip": "7889b54dac1eac822d4798b4315eb985b1b0aaebae7331a620f4026290ce0319",
+      "vecnormalize.pkl": "63781e1a6753f02e1d48f7c86cf118c0d1aa7bbbccc709f54a1294d4a503e2dd",
+      "run_config.json": "a5448dc99853c6dfa0a889799cc2814d5fad6f76ecbd7ae671d8e4560eeed3e7"
+    },
+    "search": "runs/proprio_v57_continuous/phase_heading_search",
+    "params": [
+      0.004163562794224677,
+      -0.04136888016941012,
+      -0.5419660207329338
+    ],
+    "phase_gate": "requested turn .05.. .4 smooth; disabled during landing recovery",
+    "unchanged_straight_and_landing_samples": 20000,
+    "unchanged_max_action_error": 0.0,
+    "existing_features_only": true,
+    "added_hidden_layers": 0,
+    "hardware_tested": false
+  },
+  "v57_neutral_innovation": {
+    "source": "runs/proprio_v57_continuous/restored_phase_reference",
+    "source_policy_sha256": "bdb419aa82f0a4a7b7be4817120ed5b529a1dc45799b39353cd08bf48d8b4074",
+    "params": [
+      0.12,
+      0.02,
+      0.8,
+      0.18,
+      0.965925826
+    ],
+    "parameter_order": [
+      "amplitude",
+      "epsilon",
+      "gyro_off",
+      "speed_off",
+      "up_z_off"
+    ],
+    "previous_action_features_excluded": [
+      8,
+      9,
+      31,
+      32,
+      54,
+      55,
+      77,
+      78,
+      100,
+      101,
+      123,
+      124,
+      146,
+      147,
+      169,
+      170,
+      192,
+      193,
+      215,
+      216,
+      238,
+      239,
+      261,
+      262,
+      284,
+      285,
+      307,
+      308,
+      330,
+      331,
+      353,
+      354,
+      376,
+      377,
+      399,
+      400,
+      422,
+      423,
+      445,
+      446
+    ],
+    "original_weights_fixed": true,
+    "added_hidden_layers": 0,
+    "all_20_history_commands_neutral_required": true,
+    "flight_and_landing_unchanged": true,
+    "hardware_tested": false,
+    "slow_compensation_filter": null
+  },
+  "v57_context_innovation": {
+    "source": "runs/proprio_v57_continuous/neutral_innovation_rate_gate_probe",
+    "source_policy_sha256": "f08d6922a774822993b9842ad865802c26dcbd2f655fdd230f51ce6331369573",
+    "classifier": "runs/proprio_v57_continuous/friction_context_identification/CLASSIFIER.json",
+    "classifier_sha256": "4ffcacfbd8c3cf5f5c7810abda31a0156b0a825eefdd6ba29e8a5fded1e2f2b5",
+    "features": 16,
+    "linear_logistic_gate": true,
+    "gate_probability_bounds": [
+      0.25,
+      0.75
+    ],
+    "extra_hidden_layers": 0,
+    "profile_label_in_runtime_input": false,
+    "source_neural_experts_fixed": true,
+    "zero_compensation_action_error": 0.0,
+    "training_vs_tensor_feature_relative_error": 5.7299562498994586e-06,
+    "identification_accuracy_is_not_closed_loop_qualification": true,
+    "hardware_tested": false
+  },
+  "v57_moving_rate_damping": {
+    "source": "runs/proprio_v57_continuous/restored_phase_reference",
+    "source_policy_sha256": "bdb419aa82f0a4a7b7be4817120ed5b529a1dc45799b39353cd08bf48d8b4074",
+    "params": [
+      0.25,
+      1.0,
+      3.0,
+      10.0,
+      0.75
+    ],
+    "parameter_order": [
+      "gain",
+      "rate_on",
+      "rate_full",
+      "gyro_cap",
+      "minimum_motion_request"
+    ],
+    "activation": "moving ground commands",
+    "original_weights_fixed": true,
+    "added_hidden_layers": 0,
+    "flight_and_landing_unchanged": true,
+    "hardware_tested": false,
+    "smooth_command_schedule": {
+      "enabled": true,
+      "onset": 0.75,
+      "full": 1.0,
+      "command_units": "absolute normalized forward request only; yaw does not activate pitch damping"
+    }
+  },
+  "v58_combined_adaptive": {
+    "context_source": "runs/proprio_v57_continuous/context_neutral_innovation",
+    "context_sha256": "6c9378e5e95c6226c2c93bb6f269a8a0998b64d75c44e44277894824d12e82fc",
+    "speed_source": "runs/proprio_v57_continuous/recovery_damping_speed_ramp_qualified/policy",
+    "speed_sha256": "4495d884684b925b42c6b664f5ec278e44f272965e54026ef1c0bb40fc619e03",
+    "source_neural_experts_and_component_buffers_exact": true,
+    "branch_gates_disjoint": true,
+    "branch_proof_samples": 25000,
+    "branch_action_max_error": 0.0,
+    "both_gains_zero_source_action_error": 0.0,
+    "extra_hidden_layers": 0,
+    "hardware_tested": false,
+    "qualified": false
+  },
+  "v58_forward_v51_ablation": {
+    "source": "runs/proprio_v57_continuous/combined_adaptive_recovery",
+    "source_policy_sha256": "f43bc53b822af03fc1cb086dd14e60e098b4a6207ce86bdcef560a14f3ef9301",
+    "forward_only_damping": true,
+    "v51_moving_common_blend": 0.5,
+    "restoration_forward_ramp": [
+      0.05,
+      0.3
+    ],
+    "restoration_yaw_fade": null,
+    "restoration_body_rate_fade_rad_s": [
+      0.5,
+      1.5
+    ],
+    "restoration_disabled_during_flight_and_landing": true,
+    "all_previous_parameters_exact": true,
+    "neutral_exact_samples": 10000,
+    "neutral_max_action_error": 0.0,
+    "no_extra_hidden_layer": true,
+    "hardware_tested": false,
+    "qualified": false
+  },
+  "guarded_runtime": {
+    "total_tilt_deg": 65,
+    "total_tilt_dwell_ms": 8,
+    "axis_tilt_deg": 45,
+    "pitch_dwell_ms": 220,
+    "pitch_dwell_while_recovering_ms": 400,
+    "roll_dwell_ms": 100,
+    "spin_tilt_deg": 32,
+    "spin_world_vertical_rad_s": 4.5,
+    "spin_dwell_ms": 32,
+    "wheel_rad_s": 90,
+    "wheel_dwell_ms": 50,
+    "stop_inference_and_zero_both_currents": true,
+    "requires_new_manual_arm": true
+  },
+  "runtime_rearm": {
+    "stop_neutral_ms": 300,
+    "sensor_entry_stable_ms": 50,
+    "max_entry_tilt_deg": 15,
+    "max_entry_wheel_rad_s": 2.0,
+    "manual_switch_required": true,
+    "readiness_debug": "rl_remote_debug.ready",
+    "blocked_reason_debug": "rl_remote_debug.entry_fault"
+  },
+  "remote_transport": {
+    "uart5_retry_ms": 50,
+    "retry_only_when_disarmed": true,
+    "fresh_manual_stop_to_arm_after_loss": true,
+    "uart1_controls_motion_in_debug": false,
+    "board_latch_debug": "rl_board_fatal",
+    "last_remote_trip_debug": "rl_remote_debug.last_trip"
+  }
+}

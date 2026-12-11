@@ -1,0 +1,47 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/RL_Release",
+      "toolchainFile": "${sourceDir}/cmake/gcc-arm-none-eabi.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "RL_FIRMWARE_PROFILE": "shadow"
+      }
+    },
+    {
+      "name": "Debug",
+      "inherits": "Release",
+      "binaryDir": "${sourceDir}/build/RL_Debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "RL_FIRMWARE_PROFILE": "remote"
+      }
+    },
+    {
+      "name": "TrialRelease",
+      "inherits": "Release",
+      "binaryDir": "${sourceDir}/build/RL_Trial_Release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "RL_FIRMWARE_PROFILE": "trial"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "Release",
+      "configurePreset": "Release"
+    },
+    {
+      "name": "Debug",
+      "configurePreset": "Debug"
+    },
+    {
+      "name": "TrialRelease",
+      "configurePreset": "TrialRelease"
+    }
+  ]
+}

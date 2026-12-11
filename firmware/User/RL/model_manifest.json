@@ -1,0 +1,20 @@
+{
+  "policy": "simulation/policies/v59b",
+  "policy_sha256": "8f5a409e0f45b3981c006a060b40bb790c903f2c6e710dfa025bfbb8bcb171d4",
+  "observation_dim": 460,
+  "torque_scale_nm": 0.12,
+  "control_hz": 500,
+  "generated_files": {
+    "actor.h": "9a1d96787edc8c5265f94a83f3c066fb09b1dd5d3dc5260f59e08668a6131c1b",
+    "controller_state.h": "1e51ef0a8dbdf3574315de1a5847c8a1a8154578e3b3be270c1a7586c75f10af",
+    "board_selftest_vectors.h": "630b846b136534dac371551cd4b0e9e451843f068de31496095c76598fe064fe"
+  },
+  "runtime_change": "Disarmed DT7 UART5 RX recovery and Debug telemetry fault isolation",
+  "hardware_executed": false,
+  "run_config_sha256": "df1022821615a725d925b5f4fdb2d5ae1d3fc4b767cd70d4fc801230e60fc14b",
+  "qualification_pending": false,
+  "configuration_revision": "v59b_link_recovery",
+  "selected_best_offline": true,
+  "vecnormalize_sha256": "63781e1a6753f02e1d48f7c86cf118c0d1aa7bbbccc709f54a1294d4a503e2dd",
+  "original_comparison_sha256": "ac530f26ec0471002e35a40ccb5788594cbd5df71a805f62792a42b482afdea1"
+}

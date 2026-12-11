@@ -1,0 +1,390 @@
+{
+  "source": "Balance_Chassis_Assembly_SW.urdf",
+  "sha256": {
+    "Balance_Chassis_Assembly_SW.urdf": "aa1673632cc86dd000fa2df088024cb0650d9c8151921b27c72e6fa06d67763f",
+    "meshes/base_collision.stl": "ea57871e39e287847d9350a9bcafcd215ac7052376bc7945a36343cc30e822e1",
+    "meshes/link1_collision.stl": "d94159b3235d48bd8c104981994f891e728b8d01a7d1f3a7215ce7d36a18c084",
+    "meshes/link2_collision.stl": "94ba0d61b95aa257c116cf6de3645dda8715d07e2c636a7220a35f5e1dafabd2"
+  },
+  "axle_origin_in_urdf": [
+    0.0,
+    9.999999999999593e-05,
+    -0.095
+  ],
+  "wheels": {
+    "left": {
+      "urdf_link": "link2",
+      "urdf_joint": "joint2",
+      "joint_position": [
+        0.0,
+        0.08299999999999999,
+        0.0
+      ],
+      "radius": 0.03,
+      "width": 0.020999997457861852,
+      "geometry_center": [
+        0.0,
+        0.0934999972626567,
+        0.0
+      ]
+    },
+    "right": {
+      "urdf_link": "link1",
+      "urdf_joint": "joint1",
+      "joint_position": [
+        0.0,
+        -0.08299999999999999,
+        0.0
+      ],
+      "radius": 0.03,
+      "width": 0.0209999971181154,
+      "geometry_center": [
+        0.0,
+        -0.09350000115782023,
+        0.0
+      ]
+    }
+  },
+  "collision_proxies": [
+    {
+      "name": "base_plate",
+      "type": "box",
+      "bounds_urdf": [
+        [
+          -0.06,
+          -0.071,
+          -0.067
+        ],
+        [
+          0.06,
+          0.071,
+          -0.062
+        ]
+      ]
+    },
+    {
+      "name": "electronics_tray",
+      "type": "box",
+      "bounds_urdf": [
+        [
+          -0.06,
+          -0.071,
+          -0.012
+        ],
+        [
+          0.06,
+          0.071,
+          -0.007
+        ]
+      ]
+    },
+    {
+      "name": "battery",
+      "type": "box",
+      "bounds_urdf": [
+        [
+          -0.0405,
+          -0.019,
+          -0.062
+        ],
+        [
+          0.0405,
+          0.019,
+          -0.024
+        ]
+      ]
+    },
+    {
+      "name": "post_rear_right",
+      "type": "box",
+      "bounds_urdf": [
+        [
+          -0.052,
+          -0.062,
+          -0.062
+        ],
+        [
+          -0.04,
+          -0.05,
+          -0.011999999999999997
+        ]
+      ]
+    },
+    {
+      "name": "gusset_rear_right",
+      "type": "convex_mesh",
+      "source_vertices": 6,
+      "bounds_urdf": [
+        [
+          -0.020500000566244125,
+          -0.06599999964237213,
+          -0.08789810538291931
+        ],
+        [
+          -0.01549999974668026,
+          -0.04549069702625275,
+          -0.06700000166893005
+        ]
+      ]
+    },
+    {
+      "name": "post_rear_left",
+      "type": "box",
+      "bounds_urdf": [
+        [
+          -0.052,
+          0.05,
+          -0.062
+        ],
+        [
+          -0.04,
+          0.062,
+          -0.011999999999999997
+        ]
+      ]
+    },
+    {
+      "name": "gusset_rear_left",
+      "type": "convex_mesh",
+      "source_vertices": 6,
+      "bounds_urdf": [
+        [
+          -0.020500000566244125,
+          0.04549069702625275,
+          -0.08789810538291931
+        ],
+        [
+          -0.01549999974668026,
+          0.06599999964237213,
+          -0.06700000166893005
+        ]
+      ]
+    },
+    {
+      "name": "post_front_right",
+      "type": "box",
+      "bounds_urdf": [
+        [
+          0.04,
+          -0.062,
+          -0.062
+        ],
+        [
+          0.052,
+          -0.05,
+          -0.011999999999999997
+        ]
+      ]
+    },
+    {
+      "name": "gusset_front_right",
+      "type": "convex_mesh",
+      "source_vertices": 14,
+      "bounds_urdf": [
+        [
+          0.01549999974668026,
+          -0.06599999964237213,
+          -0.08789810538291931
+        ],
+        [
+          0.020500000566244125,
+          -0.020999999716877937,
+          -0.06700000166893005
+        ]
+      ]
+    },
+    {
+      "name": "post_front_left",
+      "type": "box",
+      "bounds_urdf": [
+        [
+          0.04,
+          0.05,
+          -0.062
+        ],
+        [
+          0.052,
+          0.062,
+          -0.011999999999999997
+        ]
+      ]
+    },
+    {
+      "name": "gusset_front_left",
+      "type": "convex_mesh",
+      "source_vertices": 14,
+      "bounds_urdf": [
+        [
+          0.01549999974668026,
+          0.020999999716877937,
+          -0.08789810538291931
+        ],
+        [
+          0.020500000566244125,
+          0.06599999964237213,
+          -0.06699995696544647
+        ]
+      ]
+    },
+    {
+      "name": "motor_mount_right",
+      "type": "convex_mesh",
+      "source_vertices": 55,
+      "bounds_urdf": [
+        [
+          -0.024000000208616257,
+          -0.07100000232458115,
+          -0.11882501095533371
+        ],
+        [
+          0.024000000208616257,
+          -0.06599998474121094,
+          -0.06700000166893005
+        ]
+      ]
+    },
+    {
+      "name": "motor_housing_right",
+      "type": "convex_mesh",
+      "source_vertices": 624,
+      "bounds_urdf": [
+        [
+          -0.024000000208616257,
+          -0.10589999705553055,
+          -0.11882501095533371
+        ],
+        [
+          0.024000000208616257,
+          -0.07100000232458115,
+          -0.06700000166893005
+        ]
+      ]
+    },
+    {
+      "name": "motor_mount_left",
+      "type": "convex_mesh",
+      "source_vertices": 43,
+      "bounds_urdf": [
+        [
+          -0.024000000208616257,
+          0.06599999964237213,
+          -0.11882501095533371
+        ],
+        [
+          0.024000000208616257,
+          0.07100000232458115,
+          -0.06700000166893005
+        ]
+      ]
+    },
+    {
+      "name": "motor_housing_left",
+      "type": "convex_mesh",
+      "source_vertices": 524,
+      "bounds_urdf": [
+        [
+          -0.024000000208616257,
+          0.07100000232458115,
+          -0.11882501095533371
+        ],
+        [
+          0.024000000208616257,
+          0.10110101103782654,
+          -0.06700000166893005
+        ]
+      ]
+    },
+    {
+      "name": "main_board",
+      "type": "convex_mesh",
+      "source_vertices": 671,
+      "bounds_urdf": [
+        [
+          -0.03589223325252533,
+          -0.020064033567905426,
+          -0.004520052578300238
+        ],
+        [
+          0.020263999700546265,
+          0.020082086324691772,
+          0.007237246725708246
+        ]
+      ]
+    },
+    {
+      "name": "esc_left",
+      "type": "convex_mesh",
+      "source_vertices": 464,
+      "bounds_urdf": [
+        [
+          -0.02903630957007408,
+          0.03271963447332382,
+          -0.0069867088459432125
+        ],
+        [
+          0.05834241956472397,
+          0.07064813375473022,
+          0.004501125309616327
+        ]
+      ]
+    },
+    {
+      "name": "esc_right",
+      "type": "convex_mesh",
+      "source_vertices": 464,
+      "bounds_urdf": [
+        [
+          -0.02903630957007408,
+          -0.06128036603331566,
+          -0.0069793774746358395
+        ],
+        [
+          0.024690093472599983,
+          -0.032743051648139954,
+          0.004510736558586359
+        ]
+      ]
+    }
+  ],
+  "imu_frame": {
+    "urdf_link": "base",
+    "position_from_axle": [
+      -0.0,
+      -9.999999999999593e-05,
+      0.095
+    ],
+    "quaternion_from_chassis": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "source": "User: URDF frame approximately matches physical IMU; X forward, Y left, Z up"
+  },
+  "motor_drive": {
+    "motor": "M3508 without gearbox",
+    "controller": "C620",
+    "transmission_ratio_rotor_to_wheel": 1.0,
+    "configuration_source": "User: tyre driven directly by the gearbox-free M3508 rotor",
+    "bare_motor_torque_constant_nm_per_a": null,
+    "c620_can_command_limit": 16384,
+    "c620_command_torque_current_limit_a": 20,
+    "c620_feedback_speed": "rotor mechanical rpm; no gearbox division for this vehicle",
+    "c620_rotor_encoder_counts_per_revolution": 8192,
+    "datasheet_references": {
+      "m3508": "M3508 V1.0, pages 12-13: performance measured with gearbox; ratio 3591/187",
+      "c620": "C620 V1.01, pages 32-33: CAN torque-current command and rotor feedback"
+    },
+    "torque_model_status": "Ideal torque actuator. The 0.12 Nm control limit is a simulation assumption, not a measured bare-motor limit. Gearbox output ratings and DC input current are not used to infer a calibrated C620 torque-current constant."
+  },
+  "simulation_assumptions": {
+    "torque_limit_nm": 0.12,
+    "joint_damping": 0.0002,
+    "joint_armature": 1e-05,
+    "friction": [
+      1,
+      0.005,
+      0.0001
+    ]
+  }
+}

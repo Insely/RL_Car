@@ -1,0 +1,43 @@
+{
+  "verified": false,
+  "board": "DM-MC-Board02 (H7)",
+  "exact_mcu": "STM32H723VGT6",
+  "imu_model": "BMI088",
+  "imu_output_format": "attitude estimate available; convention and units require verification",
+  "imu_frame_verified": false,
+  "wheel_order": [
+    "left link2/joint2",
+    "right link1/joint1"
+  ],
+  "motor_can_ids": [
+    null,
+    null
+  ],
+  "motor_signs": [
+    null,
+    null
+  ],
+  "torque_constant_nm_per_a": [
+    null,
+    null
+  ],
+  "current_limit_a": [
+    null,
+    null
+  ],
+  "battery_voltage_v": null,
+  "vehicle_mass_measured_kg": null,
+  "vehicle_com_measured_m_from_axle": [
+    null,
+    null,
+    null
+  ],
+  "wheel_radius_measured_m": null,
+  "imu_latency_measured_s": null,
+  "motor_latency_measured_s": null,
+  "worst_loop_time_measured_s": null,
+  "simulation_torque_scale_nm_uncalibrated": 0.12,
+  "simulation_urdf_mass_kg": 0.8422,
+  "nominal_control_hz": 500,
+  "hardware_run_authorized_by_this_file": false
+}

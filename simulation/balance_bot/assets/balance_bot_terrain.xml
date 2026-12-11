@@ -1,0 +1,5 @@
+<mujoco model="two_wheel_balance_bot_terrain">
+  <!-- 复用同一辆小车及物理参数，只增加固定地形。 -->
+  <include file="balance_bot.xml"/>
+  <include file="terrain.xml"/>
+</mujoco>
